@@ -69,12 +69,15 @@
             android:textSize="10dp" />
     </LinearLayout>
 
-    <View
+    <!-- 세로 구분선: RemoteViews 는 android.view.View 를 inflate 할 수 없어(Class not allowed to be inflated)
+         배경색만 가진 ImageView 로 그린다. contentDescription="@null" 로 접근성 트리에서 뺀다. -->
+    <ImageView
         android:layout_width="1dp"
         android:layout_height="match_parent"
         android:layout_marginLeft="6dp"
         android:layout_marginRight="6dp"
-        android:background="@color/divider" />
+        android:background="@color/divider"
+        android:contentDescription="@null" />
 
     <!-- 오른쪽: 최근 7일 주간 통계 -->
     <LinearLayout

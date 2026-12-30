@@ -27,3 +27,6 @@ trap 'rm -rf "$OUT"' EXIT
   $(find "$HERE/java" -name '*.java')
 
 "$JAVA" -Dfile.encoding=UTF-8 -cp "$OUT" com.parentpedometer.app.core.StepTrackerTest
+
+# 위젯 레이아웃이 RemoteViews 허용 클래스만 쓰는지 점검 (v1.0.1: <View> 태그 오류 재발 방지)
+python3 "$HERE/check_widget_layout.py"

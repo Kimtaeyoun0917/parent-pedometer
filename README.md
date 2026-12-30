@@ -5,8 +5,8 @@
 
 - 패키지: `com.parentpedometer.app`
 - 최소 지원: Android 8.0 (API 26) · 대상: Android 14 (API 34)
-- 버전: `1.0.0` (versionCode 1)
-- APK: [Releases](https://github.com/Kimtaeyoun0917/parent-pedometer/releases/latest) 에서 `ParentPedometer_v1.0.0.apk` 다운로드
+- 버전: `1.0.1` (versionCode 2) — 위젯 오류 수정, 변경 사항은 [docs/release-notes-1.0.1.md](docs/release-notes-1.0.1.md)
+- APK: [Releases](https://github.com/Kimtaeyoun0917/parent-pedometer/releases/latest) 에서 `ParentPedometer_v1.0.1.apk` 다운로드
 
 ## 기능
 
@@ -15,6 +15,8 @@
 - **왼쪽 끝**: 오늘 걸음수(큰 굵은 숫자) · `오늘 걸음` 라벨 · 목표 대비 진행 막대와 퍼센트
 - **오른쪽**: 최근 7일 요일별 막대그래프 — 요일(월~일), 날짜별 걸음수, 7일 합계, 오늘 막대는 주황색 강조
 - 위젯을 누르면 앱이 열리고, 걸음수가 바뀌거나 자정이 지나면 자동으로 다시 그립니다 (30분 주기 갱신도 함께 설정)
+- 위젯 레이아웃(`widget_pedometer.xml`)은 `RemoteViews` 로만 inflate 되므로 `@RemoteView` 가 있는 `LinearLayout`·`TextView`·`ImageView`·`ProgressBar` 만 씁니다.
+  `android.view.View` 같은 클래스가 들어가면 런처에서 `Class not allowed to be inflated` 예외가 나고 홈 화면에 **"위젯을 불러올 수 없습니다."** 가 뜹니다 (v1.0.0 오류 — v1.0.1 에서 수정). `tests/check_widget_layout.py` 가 재발을 막습니다.
 
 ### 메인 화면
 - 오늘 걸음수 초대형 표시(글자 크기에 맞춰 자동 조절), 목표 대비 달성률·진행 막대·거리(km)·칼로리(kcal)
@@ -46,7 +48,8 @@ Android API에 의존하지 않는 순수 Java 상태 기계로 구현하고 단
 
 ## 설치 방법
 
-1. 위 Releases 링크에서 `ParentPedometer_v1.0.0.apk` 를 내려받습니다.
+1. 위 Releases 링크에서 `ParentPedometer_v1.0.1.apk` 를 내려받습니다.
+   v1.0.0 이 이미 설치되어 있으면 같은 서명 키라 그대로 덮어쓰기 설치됩니다(설정·기록 유지).
 2. 휴대폰에서 파일을 열고, 처음이라면 "출처를 알 수 없는 앱 설치" 를 허용합니다.
 3. 앱을 열고 **권한·설정 확인** 카드에서 세 가지를 차례로 허용합니다.
    - 활동 인식 권한 → 걸음 센서를 읽기 위해 필요 (Android 10 이상)
@@ -84,6 +87,8 @@ bash tests/run-tests.sh
 외부 라이브러리 없이 일반 JVM 에서 실행하며, `core/StepTracker`·`core/StepFormat` 을 검증합니다.
 날짜 전환, 자정 경계 분할, 재부팅 보정(부팅 횟수 변경·누적값 감소), 주간 7일 통계, 기록 30일 정리,
 직렬화 왕복, 목표 범위, 표시 형식, 막대 눈금까지 23개 테스트가 들어 있습니다.
+이어서 `tests/check_widget_layout.py` 가 위젯 레이아웃에 RemoteViews 비허용 태그(`<View>` 등)가 없는지,
+`PedometerWidgetProvider` 가 참조하는 id 가 레이아웃에 모두 있는지 점검합니다.
 
 ## 폴더 구조
 
@@ -105,10 +110,12 @@ android/
     res/xml/pedometer_widget_info.xml 위젯 정보(4×2, 250×110dp, 크기 조절)
   tools/build-apk.sh              Gradle 없는 APK 빌드 스크립트
 tests/
-  run-tests.sh                    단위 테스트 실행
+  run-tests.sh                    단위 테스트 + 위젯 레이아웃 점검 실행
+  check_widget_layout.py          위젯 레이아웃 RemoteViews 허용 태그 점검
   java/.../StepTrackerTest.java   단위 테스트 23건
 tools/make_icons.py               런처 아이콘(발자국) 생성
 docs/release-notes-1.0.0.md      v1.0.0 릴리스 노트
+docs/release-notes-1.0.1.md      v1.0.1 릴리스 노트 (위젯 오류 수정)
 ```
 
 ## 개인정보
