@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#1E7A46</color>
+
+    <!-- 밝은 배경 + 진한 글씨 (어르신이 보기 편한 고대비) -->
+    <color name="window_background">#FFFBF3</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_stroke">#EADFC8</color>
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#4B5563</color>
+    <color name="accent_green">#1E7A46</color>
+    <color name="accent_green_dark">#145C33</color>
+    <color name="accent_orange">#D9480F</color>
+    <color name="warn_red">#B42318</color>
+    <color name="divider">#E5E7EB</color>
+    <color name="progress_track">#E5E7EB</color>
+    <color name="bar_normal">#4C9A6A</color>
+    <color name="button_light">#F3EEE2</color>
+    <color name="button_light_pressed">#E2D9C4</color>
+    <color name="button_stroke">#D6C9AC</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- 위젯 -->
+    <color name="widget_text_secondary">#4B5563</color>
+    <color name="widget_text_steps">#5B6472</color>
+    <color name="widget_bar_track">#E8EEF0</color>
+</resources>

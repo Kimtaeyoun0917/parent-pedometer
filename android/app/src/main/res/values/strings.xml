@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">부모님 만보기</string>
+    <string name="widget_label">오늘 걸음·주간 통계 (4×2)</string>
+    <string name="widget_description">왼쪽에는 오늘 걸음수, 오른쪽에는 최근 7일 막대그래프를 보여 주는 4×2 위젯</string>
+</resources>

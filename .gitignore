@@ -1,0 +1,10 @@
+# 빌드 중간 산출물
+android/build/
+android/.gradle/
+android/app/build/
+*.apk
+*.idsig
+
+# 서명 키는 저장소에 넣지 않는다
+*.keystore
+*.jks
